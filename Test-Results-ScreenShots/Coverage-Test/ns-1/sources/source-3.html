@@ -1,0 +1,174 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShoppingCart</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: ShoppingCart (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ShoppingCart</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.4%
+  </span>
+  <span class="absValue">
+    (10/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (18/21)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="fc">&nbsp;public class ShoppingCart {</b>
+&nbsp;
+&nbsp;    // تغییر ساختار داده به لیستی از شیء Item برای پشتیبانی از اقلام تکراری
+<b class="fc">&nbsp;    private List&lt;Item&gt; items = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;    public void addItem(String name, double price) {
+<b class="fc">&nbsp;        items.add(new Item(name, price));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean removeItem(String name) {
+&nbsp;        // حذف اولین قلم یافت شده با این نام (یا تغییر به removeIf برای حذف همه)
+<b class="pc">&nbsp;        for (Item item : items) {</b>
+<b class="pc">&nbsp;            if (item.getName().equals(name)) {</b>
+<b class="fc">&nbsp;                return items.remove(item);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getTotal() {
+<b class="fc">&nbsp;        double total = 0.0;</b>
+<b class="fc">&nbsp;        for (Item item : items) {</b>
+<b class="fc">&nbsp;            total += item.getPrice();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return total;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getTotalWithDiscount() {
+<b class="fc">&nbsp;        double total = getTotal();</b>
+<b class="pc">&nbsp;        if (total &gt;= 100) {</b>
+<b class="fc">&nbsp;            return total * 0.9;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return total;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getItemCount() {
+<b class="fc">&nbsp;        return items.size();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // پیاده‌سازی متد ناقص قبلی با جایگزینی شیء جدید (به دلیل Final بودن فیلدهای Item)
+&nbsp;    public void updateItemPrice(String itemName, int newPrice) {
+&nbsp;
+&nbsp;        // جلوگیری از ورود قیمت‌های نامعتبر
+<b class="pc">&nbsp;        if (newPrice &lt; 0) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Price cannot be negative&quot;);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // جستجو برای آیتم‌های تطابق‌یافته و به‌روزرسانی قیمت آن‌ها
+<b class="fc">&nbsp;        for (int i = 0; i &lt; items.size(); i++) {</b>
+<b class="fc">&nbsp;            if (items.get(i).getName().equals(itemName)) {</b>
+<b class="fc">&nbsp;                items.set(i, new Item(itemName, newPrice));</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-01 10:37</div>
+</div>
+</body>
+</html>
