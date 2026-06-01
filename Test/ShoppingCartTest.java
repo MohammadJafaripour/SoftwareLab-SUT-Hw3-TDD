@@ -44,6 +44,8 @@ public class ShoppingCartTest {
         assertEquals(108.0, discounted);
     }
 
+
+
 //    @Test
 //    public void testUpdateItemPrice_ShouldChangePrice() {
 //        ShoppingCart cart = new ShoppingCart();
