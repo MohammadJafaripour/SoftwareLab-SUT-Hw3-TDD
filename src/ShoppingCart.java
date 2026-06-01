@@ -41,11 +41,11 @@ public class ShoppingCart {
     }
 
     // پیاده‌سازی متد ناقص قبلی با جایگزینی شیء جدید (به دلیل Final بودن فیلدهای Item)
-    public void updateItemPrice(String name, int newPrice) {
-        for (int i = 0; i < items.size(); i++) {
-            if (items.get(i).getName().equals(name)) {
-                items.set(i, new Item(name, newPrice));
-            }
-        }
-    }
+//    public void updateItemPrice(String name, int newPrice) {
+//        for (int i = 0; i < items.size(); i++) {
+//            if (items.get(i).getName().equals(name)) {
+//                items.set(i, new Item(name, newPrice));
+//            }
+//        }
+//    }
 }
