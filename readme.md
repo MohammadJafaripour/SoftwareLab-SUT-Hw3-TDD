@@ -426,3 +426,212 @@ public void updateItemPrice(String itemName, int newPrice) {
 - رفتار ترکیبی (افزودن، حذف، آپدیت) در یک تست واحد دیده نشده است
 
 ---
+
+## فاز ۲
+
+### تست‌های جدید افزوده‌شده
+
+در ادامه هر تست جدید به همراه توضیح هدف آن و اینکه چه خط/انشعابی را پوشش می‌دهد ارائه شده است.
+
+#### T1 — `testEmptyCart_ItemCountAndTotal`
+
+```java
+@Test
+public void testEmptyCart_ItemCountAndTotal() {
+    ShoppingCart cart = new ShoppingCart();
+    assertEquals(0, cart.getItemCount());
+    assertEquals(0.0, cart.getTotal());
+}
+```
+
+**هدف:** تأیید رفتار پایه سیستم با سبد خالی. **تأثیر پوشش:** اجرای `getItemCount` و `getTotal` روی لیست خالی.
+
+---
+
+#### T2 — `testEmptyCart_NoDiscount`
+
+```java
+@Test
+public void testEmptyCart_NoDiscount() {
+    ShoppingCart cart = new ShoppingCart();
+    assertEquals(0.0, cart.getTotalWithDiscount());
+}
+```
+
+**هدف:** اطمینان از اینکه سبد خالی تخفیف اشتباه دریافت نمی‌کند. **تأثیر پوشش:** ✅ انشعاب `false` در `total >= 100` و خط `return total` را پوشش می‌دهد.
+
+---
+
+#### T3 — `testUpdateItemPrice_NegativePrice_ShouldThrow`
+
+```java
+@Test
+public void testUpdateItemPrice_NegativePrice_ShouldThrow() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Book", 50);
+    assertThrows(IllegalArgumentException.class, () -> {
+        cart.updateItemPrice("Book", -1);
+    });
+}
+```
+
+**هدف:** تأیید اینکه قیمت منفی استثنا ایجاد می‌کند. **تأثیر پوشش:** ✅ انشعاب `true` در `newPrice < 0` و خط `throw` را پوشش می‌دهد.
+
+---
+
+#### T4 — `testDiscount_TotalExactly100`
+
+```java
+@Test
+public void testDiscount_TotalExactly100() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Item", 100);
+    assertEquals(90.0, cart.getTotalWithDiscount());
+}
+```
+
+**هدف:** تأیید رفتار در مرز دقیق تخفیف (مجموع = ۱۰۰). **توجه:** این تست نشان می‌دهد که شرط `>= 100` (نه `> 100`) پیاده‌سازی شده است.
+
+---
+
+#### T5 — `testNoDiscount_TotalBelow100`
+
+```java
+@Test
+public void testNoDiscount_TotalBelow100() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Pen", 10);
+    assertEquals(10.0, cart.getTotalWithDiscount());
+}
+```
+
+**هدف:** تأیید اینکه خریدهای کوچک تخفیف دریافت نمی‌کنند. **تأثیر پوشش:** ✅ همان انشعاب T2 را پوشش می‌دهد (مسیر false در شرط تخفیف).
+
+---
+
+#### T6 — `testRemoveItem_NotFound_ShouldReturnFalse`
+
+```java
+@Test
+public void testRemoveItem_NotFound_ShouldReturnFalse() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Pen", 5);
+    boolean removed = cart.removeItem("Eraser");
+    assertFalse(removed);
+    assertEquals(1, cart.getItemCount());
+    assertEquals(5.0, cart.getTotal());
+}
+```
+
+**هدف:** حذف کالایی که در سبد نیست باید `false` برگرداند و سبد را دست‌نخورده بگذارد. **تأثیر پوشش:** ✅ انشعاب `false` در `getName().equals(name)` و خط `return false` را پوشش می‌دهد.
+
+---
+
+#### T7 — `testRemoveItem_EmptyCart_ShouldReturnFalse`
+
+```java
+@Test
+public void testRemoveItem_EmptyCart_ShouldReturnFalse() {
+    ShoppingCart cart = new ShoppingCart();
+    boolean removed = cart.removeItem("Book");
+    assertFalse(removed);
+    assertEquals(0, cart.getItemCount());
+}
+```
+
+**هدف:** حذف از سبد خالی باید `false` برگرداند.
+
+---
+
+#### T8 — `testUpdateItemPrice_DuplicateNames_ShouldUpdateAll`
+
+```java
+@Test
+public void testUpdateItemPrice_DuplicateNames_ShouldUpdateAll() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Book", 50);
+    cart.addItem("Book", 50);
+    cart.updateItemPrice("Book", 30);
+    assertEquals(60.0, cart.getTotal());
+    assertEquals(2, cart.getItemCount());
+}
+```
+
+**هدف:** تأیید اینکه `updateItemPrice` تمام اقلام هم‌نام را به‌روز می‌کند، نه فقط اولی را.
+
+---
+
+#### T9 — `testRemoveItem_DuplicateNames_ShouldRemoveOnlyFirst`
+
+```java
+@Test
+public void testRemoveItem_DuplicateNames_ShouldRemoveOnlyFirst() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Book", 50);
+    cart.addItem("Book", 50);
+    cart.removeItem("Book");
+    assertEquals(1, cart.getItemCount());
+    assertEquals(50.0, cart.getTotal());
+}
+```
+
+**هدف:** تأیید رفتار `removeItem` با اقلام تکراری — فقط اولین نمونه باید حذف شود.
+
+---
+
+#### T10 — `testLargeNumberOfItems`
+
+```java
+@Test
+public void testLargeNumberOfItems() {
+    ShoppingCart cart = new ShoppingCart();
+    for (int i = 0; i < 1000; i++) {
+        cart.addItem("Item" + i, 1.0);
+    }
+    assertEquals(1000, cart.getItemCount());
+    assertEquals(1000.0, cart.getTotal());
+    assertEquals(900.0, cart.getTotalWithDiscount()); // 1000 * 0.9
+}
+```
+
+**هدف:** اطمینان از عملکرد صحیح سیستم با حجم داده‌ی بالا.
+
+---
+
+#### T11 — `testRefactoringBehavior_AddThenRemove`
+
+```java
+@Test
+public void testRefactoringBehavior_AddThenRemove() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Laptop", 800);
+    cart.addItem("Mouse", 25);
+    cart.addItem("Keyboard", 75);
+    cart.removeItem("Mouse");
+    assertEquals(2, cart.getItemCount());
+    assertEquals(875.0, cart.getTotal());
+    assertEquals(787.5, cart.getTotalWithDiscount()); // 875 * 0.9
+}
+```
+
+**هدف:** تأیید رفتار درست سیستم پس از بازآرایی در یک سناریوی ترکیبی واقعی.
+
+---
+
+#### T12 — `testRefactoringBehavior_UpdateThenDiscount`
+
+```java
+@Test
+public void testRefactoringBehavior_UpdateThenDiscount() {
+    ShoppingCart cart = new ShoppingCart();
+    cart.addItem("Phone", 80);
+    assertEquals(80.0, cart.getTotalWithDiscount()); // زیر آستانه تخفیف
+
+    cart.updateItemPrice("Phone", 150);
+    assertEquals(135.0, cart.getTotalWithDiscount()); // 150 * 0.9
+}
+```
+
+**هدف:** تأیید اینکه پس از به‌روزرسانی قیمت، محاسبه تخفیف با مقدار جدید انجام می‌شود.
+
+---
