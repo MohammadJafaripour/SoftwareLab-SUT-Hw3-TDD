@@ -41,7 +41,7 @@ public class ShoppingCart {
     }
 
     // پیاده‌سازی متد ناقص قبلی با جایگزینی شیء جدید (به دلیل Final بودن فیلدهای Item)
-    public void updateItemPrice(String itemName, int newPrice) {
+    public void updateItemPrice(String itemName, double newPrice) {
 
         // جلوگیری از ورود قیمت‌های نامعتبر
         if (newPrice < 0) {
