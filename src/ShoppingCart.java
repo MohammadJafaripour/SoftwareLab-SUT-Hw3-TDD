@@ -1,29 +1,33 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ShoppingCart {
 
-    private Map<String, Double> items = new HashMap<>();
+    // تغییر ساختار داده به لیستی از شیء Item برای پشتیبانی از اقلام تکراری
+    private List<Item> items = new ArrayList<>();
 
     public void addItem(String name, double price) {
-        items.put(name, price);
+        items.add(new Item(name, price));
     }
 
     public boolean removeItem(String name) {
-        if (items.containsKey(name)) {
-            items.remove(name);
-            return true;
+        // حذف اولین قلم یافت شده با این نام (یا تغییر به removeIf برای حذف همه)
+        for (Item item : items) {
+            if (item.getName().equals(name)) {
+                return items.remove(item);
+            }
         }
         return false;
     }
 
     public double getTotal() {
         double total = 0.0;
-        for (double price : items.values()) {
-            total += price;
+        for (Item item : items) {
+            total += item.getPrice();
         }
         return total;
     }
+
     public double getTotalWithDiscount() {
         double total = getTotal();
         if (total >= 100) {
@@ -36,6 +40,12 @@ public class ShoppingCart {
         return items.size();
     }
 
-    public void updateItemPrice(String name, int newPrice) {}
-
+    // پیاده‌سازی متد ناقص قبلی با جایگزینی شیء جدید (به دلیل Final بودن فیلدهای Item)
+    public void updateItemPrice(String name, int newPrice) {
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getName().equals(name)) {
+                items.set(i, new Item(name, newPrice));
+            }
+        }
+    }
 }

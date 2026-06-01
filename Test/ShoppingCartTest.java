@@ -44,7 +44,16 @@ public class ShoppingCartTest {
         assertEquals(108.0, discounted);
     }
 
+    @Test
+    @DisplayName("Adding duplicate items should increase count and total correctly")
+    public void testAddDuplicateItems() {
+        ShoppingCart cart = new ShoppingCart();
+        cart.addItem("Book", 50.0);
+        cart.addItem("Book", 50.0);
 
+        assertEquals(2, cart.getItemCount(), "تعداد اقلام باید ۲ باشد.");
+        assertEquals(100.0, cart.getTotal(), "مجموع قیمت باید ۱۰۰ باشد.");
+    }
 
 //    @Test
 //    public void testUpdateItemPrice_ShouldChangePrice() {
